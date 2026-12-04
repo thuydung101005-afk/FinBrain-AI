@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Build outputs
+dist/
+build/
+coverage/
+
+# Environment & credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+.credentials
+
+# SQLite databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# AI runtime artifacts
+brain1_model.bin
+brain1_model.bin.bak
+*.bin
+training_data.txt
+training_data_pruned.txt
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Logs & OS / IDE
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
