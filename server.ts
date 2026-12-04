@@ -1,5 +1,8 @@
 import express from 'express';
 import cors from 'cors';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { initDb, getJars, getTransactions, addTransaction, getDatabaseInfoForAI, createJar, deleteJar, updateJar, bulkUpdateJars, addIncome, getUserById, deleteTransaction, getJarByConcept, updateTransactionJar, getJarByLocalHistory, addRecurringTransaction, processRecurringTransactions, getMonthlySummaryForAI, hasSentAIReportThisMonth, markAIReportSent, createNotification, getAllUsers, getUserBudget, setUserBudget, getActiveKiemVuong, getSpikeTxIds, dismissKiemVuong } from './database.js';
 import db from './database.js';
 import { runSpikeCheck, runBurnRateCheck } from './analyzeService.js';
@@ -568,6 +571,16 @@ Câu hỏi: "${message}"`;
         res.status(500).json({ error: 'Bé Trứng đang bận chút việc, bạn thử lại sau nha~' });
     }
 });
+
+// Serve built frontend (dist/) when available (for Ngrok / production)
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const distDir = path.join(__dirname, 'dist');
+if (fs.existsSync(distDir)) {
+    app.use(express.static(distDir));
+    app.get(/^(?!\/api\/).*/, (_req, res) => {
+        res.sendFile(path.join(distDir, 'index.html'));
+    });
+}
 
 app.listen(port, () => {
     console.log(`Backend API running on http://localhost:${port}`);
