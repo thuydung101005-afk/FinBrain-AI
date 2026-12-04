@@ -1,8 +1,8 @@
 fastapi
 uvicorn
 pydantic
-fasttext
+fasttext-wheel
 scikit-learn
-numpy
+numpy<2
 google-genai
 python-dotenv
